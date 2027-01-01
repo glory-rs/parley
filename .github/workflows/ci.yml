@@ -120,7 +120,16 @@ jobs:
 
   clippy-stable:
     name: cargo clippy
-    runs-on: ${{ matrix.os }}
+    runs-on: >-
+      ${{ matrix.os == 'windows-latest' &&
+          github.ref == 'refs/heads/main' &&
+          github.event_name == 'push' &&
+          vars.WINDOWS_AMD64_RUNNER ||
+          matrix.os == 'macos-latest' &&
+          github.ref == 'refs/heads/main' &&
+          github.event_name == 'push' &&
+          vars.MACOS_ARM64_RUNNER ||
+          matrix.os }}
     strategy:
       matrix:
         os: [windows-latest, macos-latest, ubuntu-latest]
@@ -233,7 +242,16 @@ jobs:
 
   test-stable:
     name: cargo test
-    runs-on: ${{ matrix.os }}
+    runs-on: >-
+      ${{ matrix.os == 'windows-latest' &&
+          github.ref == 'refs/heads/main' &&
+          github.event_name == 'push' &&
+          vars.WINDOWS_AMD64_RUNNER ||
+          matrix.os == 'macos-latest' &&
+          github.ref == 'refs/heads/main' &&
+          github.event_name == 'push' &&
+          vars.MACOS_ARM64_RUNNER ||
+          matrix.os }}
     strategy:
       matrix:
         os: [windows-latest, macos-latest, ubuntu-latest]
@@ -284,7 +302,16 @@ jobs:
 
   check-msrv:
     name: cargo check (msrv)
-    runs-on: ${{ matrix.os }}
+    runs-on: >-
+      ${{ matrix.os == 'windows-latest' &&
+          github.ref == 'refs/heads/main' &&
+          github.event_name == 'push' &&
+          vars.WINDOWS_AMD64_RUNNER ||
+          matrix.os == 'macos-latest' &&
+          github.ref == 'refs/heads/main' &&
+          github.event_name == 'push' &&
+          vars.MACOS_ARM64_RUNNER ||
+          matrix.os }}
     strategy:
       matrix:
         os: [windows-latest, macos-latest, ubuntu-latest]
@@ -385,7 +412,16 @@ jobs:
 
   doc:
     name: cargo doc
-    runs-on: ${{ matrix.os }}
+    runs-on: >-
+      ${{ matrix.os == 'windows-latest' &&
+          github.ref == 'refs/heads/main' &&
+          github.event_name == 'push' &&
+          vars.WINDOWS_AMD64_RUNNER ||
+          matrix.os == 'macos-latest' &&
+          github.ref == 'refs/heads/main' &&
+          github.event_name == 'push' &&
+          vars.MACOS_ARM64_RUNNER ||
+          matrix.os }}
     strategy:
       matrix:
         os: [windows-latest, macos-latest, ubuntu-latest]
